@@ -1,6 +1,6 @@
 # Umbra Settings
 
-A KDE-settings-style terminal UI for UmbraOS. NixOS is declarative, so every
+A KDE-settings-style terminal UI for UmbraOS. Now with 100% more terminal. NixOS is declarative, so every
 change here is exactly what a hand edit would be: a validated write to
 `/etc/umbra/modules/desktop/user-settings.nix`, followed by a flake
 evaluation and `nixos-rebuild switch` (a new generation, rollback always
