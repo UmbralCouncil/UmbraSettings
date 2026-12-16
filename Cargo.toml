@@ -1,6 +1,6 @@
 [package]
 name = "umbra-settings"
-version = "0.0.1"
+version = "0.0.2"
 description = "UmbraOS Settings — terminal UI backed by a privileged, schema-validated daemon"
 edition = "2021"
 

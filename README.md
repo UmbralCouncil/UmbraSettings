@@ -91,11 +91,13 @@ UMBRA_SETTINGS_SOCKET=/tmp/umbra-settings.sock \
 
 ## Installing on UmbraOS
 
-Shipped like Studio/Note/GWD: UmbraOS vendors these sources in
-`modules/UmbraSettings/` with a `package.nix` (rustPlatform build, mirroring
-`updater/`), exposes `#packages.${system}.umbra-settings`, installs the
-binaries into the configured user's profile, and `modules/desktop/settings.nix`
-defaults `umbra.settings.package` to it and runs the
-`umbra-settings` systemd service on installed (non-live) systems.
-Set `umbra.settings.package = null;` to disable. Keep the vendored copy in
-sync with this repository when changing the app.
+Shipped like Studio/Note/GWD/Pibble: this repo releases a source-free
+bundle (`umbra-settings-<arch>.tar.zst`, built by UmbraOS `tools/ship.zsh`)
+per version tag, and UmbraOS's `modules/UmbraSettings/package.nix` fetches
+that bundle by pinned version+hash. UmbraOS exposes
+`#packages.${system}.umbra-settings`, installs the binaries into the
+configured user's profile, and `modules/desktop/settings.nix` defaults
+`umbra.settings.package` to it and runs the `umbra-settings` systemd
+service on installed (non-live) systems. Set
+`umbra.settings.package = null;` to disable. No sources live in UmbraOS;
+the bundle is the only thing that crosses over.
